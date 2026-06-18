@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Profile — LUXÉ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="css/animations.css"/>
+  <link rel="stylesheet" href="css/catalog.css"/>
+</head>
+<body>
+  <nav class="navbar scrolled" id="navbar">
+    <div class="nav-container">
+      <div class="nav-logo"><a href="../index.html">LUXÉ</a></div>
+      <ul class="nav-links">
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="catalog.html">Collections</a></li>
+        <li><a href="catalog.html">New Arrivals</a></li>
+        <li><a href="catalog.html?sale=true">Sale</a></li>
+      </ul>
+      <div class="nav-search">
+        <input type="text" id="searchInput" placeholder="Search products…"/>
+        <button class="search-icon" onclick="triggerSearch()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        </button>
+        <div class="search-results" id="searchResults"></div>
+      </div>
+      <div class="nav-actions">
+        <a href="profile.html" class="nav-icon active" title="Account">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </a>
+        <a href="cart.html" class="nav-icon cart-icon" title="Cart">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="cart-badge" id="cartBadge">0</span>
+        </a>
+        <button class="menu-toggle" id="menuToggle"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="page-header">
+    <div class="container">
+      <p class="section-eyebrow">Welcome Back</p>
+      <h1 class="page-title">My Account</h1>
+    </div>
+  </div>
+
+  <div class="profile-page">
+    <div class="container">
+      <div class="profile-layout">
+        <!-- Sidebar -->
+        <div class="profile-sidebar">
+          <div class="profile-avatar">👤</div>
+          <div class="profile-name">Alexandra Chen</div>
+          <div class="profile-email">a.chen@example.com</div>
+          <nav class="profile-nav">
+            <a href="#" class="active" onclick="showTab('details', this)">Account Details</a>
+            <a href="#" onclick="showTab('orders', this)">Order History</a>
+            <a href="#" onclick="showTab('wishlist', this)">Wishlist</a>
+            <a href="#" onclick="showTab('addresses', this)">Addresses</a>
+            <a href="#" onclick="showTab('payment', this)">Payment Methods</a>
+          </nav>
+        </div>
+
+        <!-- Content -->
+        <div class="profile-content">
+          <!-- Details -->
+          <div class="profile-section active" id="tab-details">
+            <h2>Account Details</h2>
+            <form onsubmit="saveProfile(event)">
+              <div class="form-grid">
+                <div class="form-field">
+                  <label>First Name</label>
+                  <input type="text" value="Alexandra"/>
+                </div>
+                <div class="form-field">
+                  <label>Last Name</label>
+                  <input type="text" value="Chen"/>
+                </div>
+                <div class="form-field full">
+                  <label>Email Address</label>
+                  <input type="email" value="a.chen@example.com"/>
+                </div>
+                <div class="form-field">
+                  <label>Phone</label>
+                  <input type="tel" value="+1 (555) 012-3456"/>
+                </div>
+                <div class="form-field">
+                  <label>Date of Birth</label>
+                  <input type="date" value="1988-04-15"/>
+                </div>
+                <div class="form-field full" style="margin-top:1rem">
+                  <h3 style="font-family:var(--font-display);font-size:1.3rem;margin-bottom:1rem;color:var(--text-dark)">Change Password</h3>
+                </div>
+                <div class="form-field">
+                  <label>Current Password</label>
+                  <input type="password" placeholder="••••••••"/>
+                </div>
+                <div class="form-field">
+                  <label>New Password</label>
+                  <input type="password" placeholder="••••••••"/>
+                </div>
+                <div class="form-field full">
+                  <button type="submit" class="btn-primary" style="width:fit-content">Save Changes</button>
+                </div>
+              </div>
+            </form>
+          </div>
+
+          <!-- Orders -->
+          <div class="profile-section" id="tab-orders">
+            <h2>Order History</h2>
+            <div id="ordersList"></div>
+          </div>
+
+          <!-- Wishlist -->
+          <div class="profile-section" id="tab-wishlist">
+            <h2>My Wishlist</h2>
+            <div class="wishlist-grid" id="wishlistGrid"></div>
+            <div id="wishlistEmpty" style="display:none;color:var(--stone);font-size:0.9rem;padding:2rem 0">
+              Your wishlist is empty. <a href="catalog.html" style="color:var(--gold)">Browse our collections →</a>
+            </div>
+          </div>
+
+          <!-- Addresses -->
+          <div class="profile-section" id="tab-addresses">
+            <h2>Saved Addresses</h2>
+            <div style="border:1px solid var(--cream);padding:1.5rem;margin-bottom:1rem">
+              <div style="font-size:0.65rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--gold);margin-bottom:0.5rem">Default Shipping</div>
+              <p style="font-family:var(--font-display);font-size:1.1rem;color:var(--text-dark);margin-bottom:0.3rem">Alexandra Chen</p>
+              <p style="font-size:0.82rem;color:var(--stone);line-height:1.8">
+                145 Park Avenue, Apt 12B<br/>New York, NY 10017<br/>United States
+              </p>
+              <button class="btn-dark" style="margin-top:1rem;font-size:0.7rem">Edit Address</button>
+            </div>
+            <button class="btn-primary" style="font-size:0.7rem">+ Add New Address</button>
+          </div>
+
+          <!-- Payment -->
+          <div class="profile-section" id="tab-payment">
+            <h2>Payment Methods</h2>
+            <div style="border:1px solid var(--cream);padding:1.5rem;margin-bottom:1rem;display:flex;align-items:center;gap:1.5rem">
+              <div style="font-size:2rem">💳</div>
+              <div>
+                <div style="font-size:0.65rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--stone);margin-bottom:0.2rem">Visa ending in</div>
+                <div style="font-family:var(--font-display);font-size:1.1rem;color:var(--text-dark)">•••• •••• •••• 4892</div>
+                <div style="font-size:0.75rem;color:var(--stone);margin-top:0.2rem">Expires 09/27</div>
+              </div>
+              <span style="margin-left:auto;font-size:0.62rem;letter-spacing:0.1em;text-transform:uppercase;background:#e8f5e9;color:var(--success);padding:3px 8px;font-weight:600">Default</span>
+            </div>
+            <button class="btn-primary" style="font-size:0.7rem">+ Add Payment Method</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="../js/data.js"></script>
+  <script src="../js/cart.js"></script>
+  <script src="../js/search.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      renderOrders();
+      renderWishlist();
+      const hash = window.location.hash.replace('#', '');
+      if (hash) {
+        const link = document.querySelector(`.profile-nav a[onclick*="${hash}"]`);
+        if (link) showTab(hash, link);
+      }
+    });
+
+    function showTab(name, el) {
+      document.querySelectorAll('.profile-section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.profile-nav a').forEach(a => a.classList.remove('active'));
+      const tab = document.getElementById('tab-' + name);
+      if (tab) tab.classList.add('active');
+      if (el) el.classList.add('active');
+      if (name === 'wishlist') renderWishlist();
+    }
+
+    function renderOrders() {
+      const orders = [
+        { emoji: '⌚', name: 'Royal Oak Skeleton', brand: 'Chronos Atelier', date: 'May 12, 2025', status: 'delivered', price: 18500 },
+        { emoji: '💍', name: 'Solitaire Diamond Ring', brand: 'Maison Éclat', date: 'April 28, 2025', status: 'delivered', price: 12400 },
+        { emoji: '👜', name: 'Tote in Grain Leather', brand: 'Atelier Bertrand', date: 'June 3, 2025', status: 'processing', price: 3200 },
+      ];
+      document.getElementById('ordersList').innerHTML = orders.map(o => `
+        <div class="order-item">
+          <div class="order-emoji">${o.emoji}</div>
+          <div class="order-info">
+            <div class="order-name">${o.name}</div>
+            <div class="order-date">${o.brand} · Ordered ${o.date}</div>
+          </div>
+          <span class="order-status ${o.status}">${o.status}</span>
+          <div class="order-price">${formatPrice(o.price)}</div>
+        </div>
+      `).join('');
+    }
+
+    function renderWishlist() {
+      const list = getWishlist();
+      const grid = document.getElementById('wishlistGrid');
+      const empty = document.getElementById('wishlistEmpty');
+      grid.innerHTML = '';
+      if (!list.length) { empty.style.display = 'block'; return; }
+      empty.style.display = 'none';
+      list.forEach(id => {
+        const p = getProductById(id);
+        if (!p) return;
+        const card = createProductCard(p, 'light');
+        grid.appendChild(card);
+      });
+    }
+
+    function saveProfile(e) {
+      e.preventDefault();
+      showToast('Profile updated successfully');
+    }
+    window.showTab = showTab;
+    window.saveProfile = saveProfile;
+  </script>
+</body>
+</html>
